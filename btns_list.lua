@@ -134,6 +134,15 @@ btn_module.clear_buttons = function()
   end
 end
 
+btn_module.btn = {
+  new_text = function(btn, txt, clr)
+    if btn and btn.Text and btn.TextColor3 then
+      btn.Text = txt or ""
+      btn.TextColor3 = Color3.new(table.unpack(clr)) or Color3.new(1, 1, 1)
+    end
+  end
+}
+
 btn_module.add_label = function(txt)
   if txt and type(txt) == "string" then
     local lb = Instance.new("TextLabel", x)
