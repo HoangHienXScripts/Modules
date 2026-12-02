@@ -13,6 +13,9 @@ local ui_t, btn_module = {}, {}
 ui_t.screen = Instance.new("ScreenGui", core)
 ui_t.screen.Name = "_Acy:Items_List_Module"
 ui_t.scroll = Instance.new("ScrollingFrame", ui_t.screen)
+ui_t.progress_bar = Instance.new("Frame", ui_t.screen)
+ui_t.progress_indicator = Instance.new("Frame", ui_t.progress_bar)
+ui_t.progress_desc = Instance.new("TextLabel", ui_t.progress_bar)
 ui_t.toggle = Instance.new("TextButton", ui_t.screen)
 ui_t.add_corner = function(t, r)
   Instance.new("UICorner", t).CornerRadius = UDim.new(r, 0)
@@ -35,6 +38,42 @@ x.ZIndex = 1
 ui_t.add_corner(x, 0.005)
 
 ui_t.show_list = false
+
+local br = ui_t.progress_bar
+br.Name = "Items_List_PB#" .. tostring(math.random(2000, 8000))
+br.BackgroundTransparency = 0.6
+br.BackgroundColor3 = Color3.new(0, 0, 0)
+br.Position = UDim2.new(0.3, 0, 0.4, 0)
+br.Size = UDim2.new(0.4, 0, 0.01, 0)
+br.Active = true
+br.Draggable = false
+br.Visible = false
+br.ZIndex = 1
+
+local idct = ui_t.progress_indicator
+idct.Name = "Items_List_IDCT#" .. tostring(math.random(2000, 8000))
+idct.BackgroundTransparency = 0.25
+idct.BackgroundColor3 = Color3.new(1, 1, 1)
+idct.Position = UDim2.new(0, 0, 0, 0)
+idct.Size = UDim2.new(0, 0, 1, 0)
+idct.Active = true
+idct.Draggable = false
+idct.Visible = true
+idct.ZIndex = 1
+
+local desc = ui_t.progress_desc
+desc.Name = "Items_List_DESC#" .. tostring(math.random(2000, 8000))
+desc.BackgroundTransparency = 1
+desc.BackgroundColor3 = Color3.new(0, 0, 0)
+desc.Position = UDim2.new(0, 0, 2, 0)
+desc.Size = UDim2.new(1, 0, 4, 0)
+desc.TextScaled = false
+desc.TextSize = 12
+desc.TextColor3 = Color3.new(1, 1, 1)
+desc.Text = "Loading..."
+desc.Font = Enum.Font.Arcade
+desc.Visible = true
+desc.ZIndex = 1
 
 local z = ui_t.toggle
 z.Name = "Items_List_T#" .. tostring(math.random(9000, 18000))
