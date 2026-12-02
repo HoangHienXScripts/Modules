@@ -25,6 +25,10 @@ ui_t.cant_be_negative = function(t)
   if t < 0 then return 0 end return t
 end
 
+ui_t.no_out_of_bounds = function(t)
+  if t < 0 then return 0 elseif t > 1 then return 1 end return t
+end
+
 local x = ui_t.scroll
 x.Name = "Items_List#" .. tostring(math.random(2000, 8000))
 x.BackgroundTransparency = 0.5
@@ -171,6 +175,22 @@ btn_module.clear_buttons = function()
     ui_t.count = 0
     ui_t.next_pos = 0
   end
+end
+
+btn_module.show_progress = function(val, txt, pst, brc)
+  local scale_x, desc_txt, bar_pos, idct_color = ui_t.no_out_of_bounds(val), txt or "Loading...", pst or 0.4, brc or {255, 255, 255}
+  if not br.Visible then br.Visible = true end
+  idct.Size = UDim2.new(scale_x, 0, 1, 0)
+  idct.BackgroundColor3 = Color3.fromRGB(table.unpack(idct_color))
+  desc.Text = desc_txt
+  br.Position = UDim2.new(0.3, 0, bar_pos, 0)
+end
+
+btn_module.hide_progress = function()
+  if br.Visible then br.Visible = false end
+  idct.Size = UDim2.new(0, 0, 1, 0)
+  desc.Text = ""
+  br.Position = UDim2.new(0.3, 0, 0.4, 0)
 end
 
 btn_module.btn = {
