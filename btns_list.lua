@@ -202,6 +202,14 @@ btn_module.btn = {
   end
 }
 
+btn_module.label = {
+  new_color = function(btn, clr)
+    if btn and btn.BackgroundColor3 then
+      btn.BackgroundColor3 = Color3.fromRGB(table.unpack(clr)) or Color3.new(1, 1, 0)
+    end
+  end
+}
+
 btn_module.add_label = function(txt)
   if txt and type(txt) == "string" then
     local lb = Instance.new("TextLabel", x)
